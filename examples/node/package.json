@@ -1,0 +1,21 @@
+{
+  "name": "hitpay-node-rest-examples",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency HitPay REST examples for Node 18+ (native fetch) in TypeScript",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "create": "node --experimental-strip-types src/create-payment-request.ts",
+    "methods": "node --experimental-strip-types src/list-payment-methods.ts",
+    "webhook": "node --experimental-strip-types src/webhook-server.ts",
+    "reconcile": "node --experimental-strip-types src/reconcile.ts",
+    "test": "node --experimental-strip-types --test src/hitpay.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}
