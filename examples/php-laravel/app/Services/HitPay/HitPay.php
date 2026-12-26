@@ -16,7 +16,6 @@ class HitPay
      * - methods: sent as payment_methods[] once discovery confirms they are enabled.
      * - discover_card: the AU/HK card code differs per account; read it from
      *   GET /v1/payment-methods?currency=<ccy> instead of hard-coding it.
-     * - verify_first: only sent when discovery returns it as enabled.
      *
      * Borderless QR rails (paynow_online, duitnow, qrph_netbank, gcash_qr) are
      * paid in the customer's home currency and settled to you in AUD or HKD.
@@ -26,12 +25,11 @@ class HitPay
         'MY' => ['currency' => 'MYR', 'methods' => ['card', 'fpx', 'duitnow', 'touch_n_go']],
         // PHP only: no multi-currency or USD cards. Apple Pay / Google Pay are terminal-only.
         'PH' => ['currency' => 'PHP', 'methods' => ['card_cybersource', 'qrph_netbank', 'gcash', 'gcash_qr']],
-        // No Australian domestic alternative payment methods are offered.
+        // Apple Pay and Google Pay ride on the card method. PayID is not live.
         'AU' => [
             'currency' => 'AUD',
             'discover_card' => true,
-            'methods' => ['paynow_online', 'duitnow', 'qrph_netbank', 'gcash_qr'],
-            'verify_first' => ['wechat_pay'],
+            'methods' => ['alipay', 'wechat_pay', 'paynow_online', 'duitnow', 'qrph_netbank', 'gcash_qr'],
         ],
         'HK' => [
             'currency' => 'HKD',
@@ -84,7 +82,7 @@ class HitPay
                 ? [$override]
                 : array_column(array_filter($enabled, fn ($m) => $this->isOnlineCard($m)), 'code');
         }
-        $wanted = array_merge($wanted, $preset['methods'], $preset['verify_first'] ?? []);
+        $wanted = array_merge($wanted, $preset['methods']);
 
         return array_values(array_unique(array_filter($wanted, fn ($c) => in_array($c, $enabledCodes, true))));
     }

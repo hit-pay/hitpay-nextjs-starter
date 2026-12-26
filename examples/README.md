@@ -23,7 +23,7 @@ Pass these `code` values in `payment_methods[]`. Every example intersects its pr
 | Singapore (SG) | `SGD` | `card` | `paynow_online` (PayNow), `grabpay_direct` (GrabPay) | n/a |
 | Malaysia (MY) | `MYR` | `card` | `fpx` (FPX), `duitnow` (DuitNow QR), `touch_n_go` (Touch 'n Go eWallet) | n/a |
 | Philippines (PH) | `PHP` only | `card_cybersource` | `qrph_netbank` (QR Ph / InstaPay), `gcash` (GCash), `gcash_qr` (GCash QR) | n/a |
-| Australia (AU) | `AUD` | Discover the code with `GET /v1/payment-methods?currency=aud` | `wechat_pay` only if discovery returns it as `enabled` | `paynow_online`, `duitnow`, `qrph_netbank`, `gcash_qr` |
+| Australia (AU) | `AUD` | Discover the code with `GET /v1/payment-methods?currency=aud` (includes Apple Pay and Google Pay) | `alipay` (Alipay), `wechat_pay` (WeChat Pay) | `paynow_online`, `duitnow`, `qrph_netbank`, `gcash_qr` |
 | Hong Kong (HK) | `HKD` | Discover the code with `GET /v1/payment-methods?currency=hkd` | `alipay` (Alipay), `wechat_pay` (WeChat Pay) | `paynow_online`, `duitnow`, `qrph_netbank`, `gcash_qr` |
 
 > [!IMPORTANT]
@@ -32,7 +32,7 @@ Pass these `code` values in `payment_methods[]`. Every example intersects its pr
 Country notes:
 
 - **Philippines:** businesses charge in `PHP` only. Multi-currency and USD card acceptance aren't available. Apple Pay and Google Pay are accepted in person on HitPay terminals only, not in online checkout. `gcash` is the online wallet flow, and `gcash_qr` is the QR flow.
-- **Australia:** online cards are processed through HitPay's Stripe Standard Connect integration, and the card `code` varies by account, so it is discovered at runtime. Australia has no domestic alternative payment methods on HitPay. PayID isn't live, so it's left out. HitPay's [Australia quickstart](https://docs.hitpayapp.com/apis/guide/quickstarts/australia.md) says not to add Alipay to an Australian integration, so it isn't in the AU preset. WeChat Pay is only sent when discovery returns it as `enabled`.
+- **Australia:** cards, Apple Pay, Google Pay, Alipay (2.8%) and WeChat Pay (2.8%) are live. Online cards are processed through HitPay's Stripe Standard Connect integration. Apple Pay and Google Pay come through the card method, and the card `code` varies by account, so it is discovered at runtime. **PayID is coming soon and not live**, so it's left out. As in every market, the preset is filtered by `GET /v1/payment-methods?currency=aud`, so `alipay` and `wechat_pay` are only sent when they're `enabled` on the account.
 - **Hong Kong:** cards online and in person are processed by Adyen. Discover the card `code` at runtime. Sandbox can't simulate Adyen cards or Alipay.
 - **Borderless QR:** `paynow_online` (SGD), `duitnow` (MYR), `qrph_netbank` (PHP) and `gcash_qr` (PHP) are paid by the customer in their home currency and settled to you in AUD or HKD.
 - **Optional override:** set `HITPAY_CARD_METHOD_CODE` to pin the AU/HK card code instead of discovering it.

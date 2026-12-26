@@ -12,8 +12,6 @@ type CountryPreset struct {
 	// DiscoverCard: the card code differs per account, so read it from
 	// GET /v1/payment-methods instead of hard-coding it.
 	DiscoverCard bool
-	// VerifyFirst codes are only sent when discovery returns them as enabled.
-	VerifyFirst []string
 }
 
 // CountryPresets covers the live HitPay markets. Borderless QR rails
@@ -24,12 +22,11 @@ var CountryPresets = map[string]CountryPreset{
 	"MY": {Currency: "MYR", Methods: []string{"card", "fpx", "duitnow", "touch_n_go"}},
 	// PHP only: no multi-currency or USD cards. Apple Pay / Google Pay are terminal-only.
 	"PH": {Currency: "PHP", Methods: []string{"card_cybersource", "qrph_netbank", "gcash", "gcash_qr"}},
-	// No Australian domestic alternative payment methods are offered.
+	// Apple Pay and Google Pay ride on the card method. PayID is not live.
 	"AU": {
 		Currency:     "AUD",
 		DiscoverCard: true,
-		Methods:      []string{"paynow_online", "duitnow", "qrph_netbank", "gcash_qr"},
-		VerifyFirst:  []string{"wechat_pay"},
+		Methods:      []string{"alipay", "wechat_pay", "paynow_online", "duitnow", "qrph_netbank", "gcash_qr"},
 	},
 	"HK": {
 		Currency:     "HKD",
@@ -65,7 +62,6 @@ func ResolveMethods(country string, discovered []PaymentMethod) []string {
 		wanted = append(wanted, override)
 	}
 	wanted = append(wanted, preset.Methods...)
-	wanted = append(wanted, preset.VerifyFirst...)
 
 	seen := map[string]bool{}
 	var out []string

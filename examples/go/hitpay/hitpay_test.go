@@ -37,18 +37,19 @@ func TestResolveMethods(t *testing.T) {
 	discovered := []PaymentMethod{
 		{Code: "stripe_au", Name: name("Visa, Mastercard"), Status: "enabled"},
 		{Code: "card_present", Name: name("Card Terminal"), Status: "enabled"},
+		{Code: "alipay", Status: "enabled"},
 		{Code: "paynow_online", Status: "enabled"},
 		{Code: "duitnow", Status: "pending_approval"},
 		{Code: "wechat_pay", Status: "disabled"},
 	}
-	if got, want := ResolveMethods("AU", discovered), []string{"stripe_au", "paynow_online"}; !reflect.DeepEqual(got, want) {
+	if got, want := ResolveMethods("AU", discovered), []string{"stripe_au", "alipay", "paynow_online"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v, want %v", got, want)
 	}
 }
 
 func TestNoPayID(t *testing.T) {
 	for country, p := range CountryPresets {
-		for _, code := range append(append([]string{}, p.Methods...), p.VerifyFirst...) {
+		for _, code := range p.Methods {
 			if strings.Contains(code, "payid") {
 				t.Fatalf("%s preset contains %s", country, code)
 			}

@@ -32,15 +32,16 @@ test('resolveMethods keeps only enabled codes and discovers the card code', () =
   const discovered = [
     m('stripe_au', 'enabled', 'Visa, Mastercard'),
     m('card_present', 'enabled', 'Card Terminal'),
+    m('alipay', 'enabled'),
     m('paynow_online', 'enabled'),
     m('duitnow', 'pending_approval'),
     m('wechat_pay', 'disabled'),
   ];
-  assert.deepEqual(resolveMethods('AU', discovered), ['stripe_au', 'paynow_online']);
+  assert.deepEqual(resolveMethods('AU', discovered), ['stripe_au', 'alipay', 'paynow_online']);
 });
 
 test('no PayID in presets', () => {
   for (const p of Object.values(COUNTRY_PRESETS)) {
-    for (const code of [...p.methods, ...(p.verifyFirst ?? [])]) assert.doesNotMatch(code, /payid/);
+    for (const code of p.methods) assert.doesNotMatch(code, /payid/);
   }
 });

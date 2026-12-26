@@ -14,7 +14,7 @@
 | Singapore (SG) | SGD | Cards, PayNow, GrabPay |
 | Malaysia (MY) | MYR | Cards, FPX, DuitNow QR, Touch 'n Go eWallet |
 | Philippines (PH) | PHP | Cards, QR Ph, GCash, GCash QR |
-| Australia (AU) | AUD | Cards, plus Borderless QR (PayNow, DuitNow QR, QR Ph, GCash QR) |
+| Australia (AU) | AUD | Cards, Apple Pay, Google Pay, Alipay, WeChat Pay, plus Borderless QR (PayNow, DuitNow QR, QR Ph, GCash QR). PayID coming soon |
 | Hong Kong (HK) | HKD | Cards, Alipay, WeChat Pay, plus Borderless QR (PayNow, DuitNow QR, QR Ph, GCash QR) |
 | United States (US) | n/a | Coming Soon / Early Access |
 

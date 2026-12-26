@@ -14,8 +14,6 @@ export interface CountryPreset {
   methods: string[];
   /** Card code differs per account: read it from GET /v1/payment-methods. */
   discoverCard?: boolean;
-  /** Only sent when discovery returns it as enabled. */
-  verifyFirst?: string[];
 }
 
 // Borderless QR rails (paynow_online, duitnow, qrph_netbank, gcash_qr) are paid
@@ -25,12 +23,11 @@ export const COUNTRY_PRESETS: Record<Country, CountryPreset> = {
   MY: { currency: 'MYR', methods: ['card', 'fpx', 'duitnow', 'touch_n_go'] },
   // PHP only: no multi-currency or USD cards. Apple Pay / Google Pay are terminal-only.
   PH: { currency: 'PHP', methods: ['card_cybersource', 'qrph_netbank', 'gcash', 'gcash_qr'] },
-  // No Australian domestic alternative payment methods are offered.
+  // Apple Pay and Google Pay ride on the card method. PayID is not live.
   AU: {
     currency: 'AUD',
     discoverCard: true,
-    methods: ['paynow_online', 'duitnow', 'qrph_netbank', 'gcash_qr'],
-    verifyFirst: ['wechat_pay'],
+    methods: ['alipay', 'wechat_pay', 'paynow_online', 'duitnow', 'qrph_netbank', 'gcash_qr'],
   },
   HK: {
     currency: 'HKD',
@@ -123,7 +120,7 @@ export function resolveMethods(country: Country, discovered: PaymentMethod[]): s
     const override = process.env.HITPAY_CARD_METHOD_CODE;
     wanted.push(...(override ? [override] : enabled.filter(isOnlineCard).map((m) => m.code)));
   }
-  wanted.push(...preset.methods, ...(preset.verifyFirst ?? []));
+  wanted.push(...preset.methods);
   return [...new Set(wanted)].filter((code) => enabledCodes.has(code));
 }
 

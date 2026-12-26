@@ -30,7 +30,6 @@ LIVE_BASE_URL = "https://api.hit-pay.com"
 #   they are enabled on the account.
 # - "discover_card": the card code differs per account in AU and HK, so it is
 #   read from GET /v1/payment-methods?currency=<ccy> instead of hard-coded.
-# - "verify_first": only sent when discovery returns it as enabled.
 #
 # Borderless QR rails (paynow_online, duitnow, qrph_netbank, gcash_qr) are paid
 # by the customer in their home currency and settled to you in AUD or HKD.
@@ -50,11 +49,10 @@ COUNTRY_PRESETS: Dict[str, Dict[str, Any]] = {
         "methods": ["card_cybersource", "qrph_netbank", "gcash", "gcash_qr"],
     },
     "AU": {
-        # No Australian domestic alternative payment methods are offered.
+        # Apple Pay and Google Pay ride on the card method. PayID is not live.
         "currency": "AUD",
         "discover_card": True,
-        "methods": ["paynow_online", "duitnow", "qrph_netbank", "gcash_qr"],
-        "verify_first": ["wechat_pay"],
+        "methods": ["alipay", "wechat_pay", "paynow_online", "duitnow", "qrph_netbank", "gcash_qr"],
     },
     "HK": {
         "currency": "HKD",
@@ -122,7 +120,7 @@ def resolve_methods(country: str, discovered: List[Dict[str, Any]]) -> List[str]
     if preset.get("discover_card"):
         override = os.environ.get("HITPAY_CARD_METHOD_CODE")
         wanted += [override] if override else [m["code"] for m in enabled if _is_online_card(m)]
-    wanted += preset["methods"] + preset.get("verify_first", [])
+    wanted += preset["methods"]
     seen: set = set()
     return [c for c in wanted if c in enabled_codes and not (c in seen or seen.add(c))]
 

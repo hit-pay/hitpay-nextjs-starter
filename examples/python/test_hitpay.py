@@ -27,15 +27,16 @@ class PresetTests(unittest.TestCase):
         discovered = [
             {"code": "stripe_au", "name": "Visa, Mastercard", "status": "enabled"},
             {"code": "card_present", "name": "Card Terminal", "status": "enabled"},
+            {"code": "alipay", "status": "enabled"},
             {"code": "paynow_online", "status": "enabled"},
             {"code": "duitnow", "status": "pending_approval"},
             {"code": "wechat_pay", "status": "disabled"},
         ]
-        self.assertEqual(hitpay.resolve_methods("AU", discovered), ["stripe_au", "paynow_online"])
+        self.assertEqual(hitpay.resolve_methods("AU", discovered), ["stripe_au", "alipay", "paynow_online"])
 
     def test_no_payid(self):
         for preset in hitpay.COUNTRY_PRESETS.values():
-            for code in preset["methods"] + preset.get("verify_first", []):
+            for code in preset["methods"]:
                 self.assertNotIn("payid", code)
 
 
